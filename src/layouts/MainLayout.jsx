@@ -7,10 +7,15 @@ export default function MainLayout() {
 
     function handleAddTask() {
         let content = inputTaskRef?.current?.value;
-        if (content == "") throw new Error("Hay nhap noi dung can lam!"); 
+        const focusInput = inputTaskRef.current.focus();
+        if (content == "") {
+            alert("Hay nhap noi dung can lam!");
+            focusInput;
+            return;
+        }; 
         setTasks(pre => [...pre, { id: Math.random(), content: content}]);
         inputTaskRef.current.value = "";
-        inputTaskRef.current.focus();
+        focusInput;
     }
 
     function handleDeleteTask(taskId) {
